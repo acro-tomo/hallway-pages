@@ -1,2 +1,5 @@
-# hallway-pages
-Build-only public GitHub Pages site for HALLWAY.
+# HALLWAY
+
+Public static build for GitHub Pages.
+
+https://acro-tomo.github.io/hallway-pages/

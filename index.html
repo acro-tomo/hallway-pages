@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>HALLWAY — prototype</title>
+<link rel="icon" href="data:,">
+<style>html,body{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;background:#000;height:100%;margin:0;overflow:hidden}canvas{width:100vw;height:100vh;height:100dvh;display:block}.mono{font-family:ui-monospace,SF Mono,Menlo,Consolas,Courier New,monospace}#osd{pointer-events:none;color:#f4f4f0;letter-spacing:.08em;text-shadow:2px 2px #000000bf,0 0 6px #ffffff59;font-family:ui-monospace,SF Mono,Menlo,Consolas,Courier New,monospace;font-size:clamp(13px,2.6vw,26px);font-weight:700;display:none;position:fixed;top:0;bottom:0;left:0;right:0}#osd>div{line-height:1.35;position:absolute}#osd .tl{left:max(6vw, env(safe-area-inset-left));top:max(6vh, env(safe-area-inset-top))}#osd .tr{right:max(6vw, env(safe-area-inset-right));top:max(6vh, env(safe-area-inset-top))}#osd .bl{left:max(6vw, env(safe-area-inset-left));bottom:max(7vh, env(safe-area-inset-bottom))}#osd .br{right:max(6vw, env(safe-area-inset-right));bottom:max(7vh, env(safe-area-inset-bottom));text-align:right}#osd .bat{vertical-align:middle;border:2px solid #f4f4f0;gap:2px;padding:2px;display:inline-flex;box-shadow:2px 2px #000000b3}#osd .bat i{background:#f4f4f0;width:.45em;height:.6em}#fadeMsg{left:0;right:0;top:max(14vh, calc(env(safe-area-inset-top) + 48px));text-align:center;color:#ebebe1d9;pointer-events:none;opacity:0;letter-spacing:.04em;padding:0 6vw;font-size:clamp(12px,2vw,17px);transition:opacity 1.2s;position:fixed}.overlay{text-align:center;color:#e8e4da;box-sizing:border-box;cursor:pointer;background:radial-gradient(#0000008c,#000000eb);flex-direction:column;justify-content:center;align-items:center;padding:6vw;display:flex;position:fixed;top:0;bottom:0;left:0;right:0;padding-top:max(6vw, env(safe-area-inset-top))!important}.overlay h1{letter-spacing:.5em;margin:0 0 .2em .5em;font-size:clamp(22px,5vw,46px);font-weight:400}.overlay .sub{opacity:.55;letter-spacing:.3em;margin-bottom:2.4em;font-size:clamp(10px,1.6vw,13px)}.overlay .rules{opacity:.92;max-width:34em;font-size:clamp(13px,2.1vw,17px);line-height:1.9}.overlay .hint{opacity:.55;margin-top:1.6em;font-size:clamp(11px,1.6vw,13px);line-height:1.8}.overlay .credit{text-align:center;opacity:.32;padding:0 12px;font-size:10px;line-height:1.4;position:absolute;bottom:10px;left:0;right:0}.overlay .credit a{color:inherit}#end{background:#000}#news{pointer-events:none;z-index:3;font-family:Arial Narrow,Arial,Helvetica,sans-serif;display:none;position:fixed;top:0;bottom:0;left:0;right:0}#news .frame{outline:100vmax solid #000;width:min(100vw,133.333vh);position:absolute;top:0;bottom:0;left:50%;transform:translate(-50%)}#news .live{color:#fff;letter-spacing:.08em;background:#c8141a;padding:.15em .5em;font-size:clamp(11px,2.2vh,20px);font-weight:700;position:absolute;top:7%;left:6%;box-shadow:1px 1px #0009}#news .bug{color:#ffffffc7;text-align:center;text-shadow:1px 1px 2px #000000b3;font-size:clamp(12px,2.6vh,24px);font-weight:700;line-height:1;position:absolute;top:6.5%;right:6%}#news .bug b{font-size:1.9em;display:block}#news .lower{text-shadow:none;font-size:clamp(11px,2.6vh,24px);position:absolute;bottom:9%;left:6%;right:6%}#news .tag{color:#fff;letter-spacing:.06em;background:#c8141a;padding:.12em .5em;font-size:.75em;font-weight:700;display:inline-block}#news .head{color:#111;letter-spacing:.02em;background:linear-gradient(#f4f4f0,#d8d8d2);padding:.18em .5em;font-weight:700}#news .sub{color:#e8ebf4;letter-spacing:.08em;background:#1d2a52;padding:.12em .5em;font-size:.72em}.overlay .go{letter-spacing:.25em;margin-top:2.2em;font-size:clamp(14px,2.4vw,18px);animation:1.6s infinite blink}@keyframes blink{50%{opacity:.3}}#stick-base,#stick-knob{pointer-events:none;border-radius:50%;display:none;position:fixed;top:0;left:0}#stick-base{border:1.5px solid #ffffff38;width:120px;height:120px}#stick-knob{background:#ffffff2e;width:52px;height:52px}#rulesBtn{left:50%;top:max(2.5vh, env(safe-area-inset-top));color:#f0f0ebbf;letter-spacing:.2em;cursor:pointer;background:#00000059;border:1px solid #f0f0eb4d;padding:8px 14px;font-size:12px;display:none;position:fixed;transform:translate(-60%)}.rhead{letter-spacing:.35em;opacity:.9;margin-bottom:1em;font-size:clamp(14px,2.4vw,19px)}.rlist{text-align:left;max-width:32em;margin:0 auto;padding-left:1.6em;font-size:clamp(13px,2.1vw,17px);line-height:1.9}.rgoal{opacity:.7;margin-top:1.2em;font-size:clamp(12px,1.8vw,14px);line-height:1.7}.overlay{justify-content:safe center;overflow-y:auto}@media (max-height:540px){.overlay{padding:max(3vh, env(safe-area-inset-top)) 5vw 3vh!important}.overlay h1{margin-bottom:.1em;font-size:22px}.overlay .sub{margin-bottom:.7em;font-size:10px}.rhead{margin-bottom:.35em;font-size:13px}.rlist{font-size:13px;line-height:1.5}.rgoal,.overlay .hint{margin-top:.5em;font-size:11px;line-height:1.5}.overlay .go{margin-top:.7em;font-size:14px}}#tapeStop{left:max(6vw, env(safe-area-inset-left));top:max(6vh, env(safe-area-inset-top));color:#f4f4f0;letter-spacing:.08em;text-shadow:2px 2px #000000bf;pointer-events:none;z-index:5;font-family:ui-monospace,SF Mono,Menlo,Consolas,monospace;font-size:clamp(13px,2.6vw,26px);font-weight:700;display:none;position:fixed}#ccBtn{left:calc(50% + 52px);top:max(2.5vh, env(safe-area-inset-top));color:#f0f0ebd9;letter-spacing:.15em;cursor:pointer;background:#00000059;border:1px solid #f0f0eb4d;padding:8px 10px;font-size:12px;display:none;position:fixed}#ccBtn.off{opacity:.4;text-decoration:line-through}#shoutBtn{right:max(5vw, env(safe-area-inset-right));bottom:max(14vh, env(safe-area-inset-bottom));color:#f0f0ebd9;letter-spacing:.1em;z-index:4;-webkit-user-select:none;user-select:none;touch-action:none;background:#00000059;border:1px solid #f0f0eb59;border-radius:50%;width:74px;height:74px;font-size:13px;display:none;position:fixed}#shoutBtn:active{background:#b41e1973}#subs{pointer-events:none;z-index:4;flex-direction:column;align-items:center;gap:4px;padding:0 8vw;display:flex;position:fixed;bottom:max(25vh,100px);left:0;right:0}#subs div{color:#f2f0e8;text-align:center;background:#0009;padding:3px 10px;font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans,Ubuntu,Cantarell,Helvetica Neue,Hiragino Sans,sans-serif;font-size:clamp(13px,2.1vw,18px);line-height:1.45}#debug{color:#8f8;pointer-events:none;white-space:pre;font:11px monospace;display:none;position:fixed;top:50%;left:8px}</style>
+  <script type="module" crossorigin src="./assets/index-DEJpHTox.js"></script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="osd">
+  <div class="tl"><span id="vplay">PLAY &#9654;</span><br><span id="vtape" style="font-size:.7em;opacity:.85">TAPE 32/38</span></div>
+  <div class="tr">SP&nbsp;&nbsp;<span class="bat"><i></i><i></i><i></i></span></div>
+  <div class="bl"><span id="vcount">0:00:00</span><br><span id="vlight" style="font-size:.7em;opacity:.85">LIGHT</span></div>
+  <div class="br"><span id="vtime">AM 3:12:40</span><br><span id="vdate">NOV. 25 1996</span></div>
+</div>
+<div id="news"><div class="frame">
+  <div class="live" id="newsLive">LIVE</div>
+  <div class="bug">KDVT<b>9</b></div>
+  <div class="lower"><span class="tag">BREAKING NEWS</span><div class="head" id="newsHead"></div><div class="sub">ALDER ROAD</div></div>
+</div></div>
+<div id="fadeMsg" class="mono"></div>
+<div id="tapeStop"></div>
+<div id="stick-base"></div><div id="stick-knob"></div>
+
+<button id="rulesBtn" class="mono">RULES</button>
+<button id="shoutBtn" class="mono">SHOUT</button>
+<button id="ccBtn" class="mono">CC</button>
+<div id="subs"></div>
+<div id="rulesView" class="overlay mono" style="display:none"></div>
+<div id="title" class="overlay mono">
+  <h1>HALLWAY</h1>
+  <div class="sub">PROTOTYPE&nbsp;·&nbsp;FOOTAGE 32/38</div>
+  <div id="rules"></div>
+  <div class="hint" id="controls"></div>
+  <div class="go" id="go">LOADING…</div>
+  <div class="credit">voices: Kokoro TTS (Apache-2.0), acted with Chatterbox (MIT) · breathing: casiba842 / freesound (CC0) · screams: AuraVoice and others / OpenGameArt (CC0) · people: MakeHuman (CC0) · noises in the house: earshot (MIT) · footsteps, rain on the glass: Lumina SFX (steps: IENBA, CC0)</div>
+</div>
+<div id="pause" class="overlay mono" style="display:none"><div class="go" id="resume"></div></div>
+<div id="end" class="overlay mono" style="display:none"></div>
+<div id="debug"></div>
+</body>
+</html>
